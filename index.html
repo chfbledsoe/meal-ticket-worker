@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4f6c">
+<meta name="robots" content="noindex">
+<title>Lake Junaluska Meal Tickets</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="logo">🎟</span><span>Meal Tickets</span></div>
+  <div class="top-right">
+    <span id="netPill" class="pill ok">Online</span>
+    <span id="roleBadge" class="pill hidden"></span>
+    <button id="logoutBtn" class="link hidden">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <!-- Login -->
+  <section id="loginView" class="card narrow hidden">
+    <h1>Staff sign in</h1>
+    <p class="muted">Enter the PIN for your role. Dining room staff use the Station PIN; managers use the Manager PIN.</p>
+    <form id="loginForm" autocomplete="off">
+      <input id="pinInput" type="password" inputmode="text" autocomplete="off" placeholder="PIN" aria-label="PIN" required>
+      <button class="btn primary big" type="submit">Sign in</button>
+    </form>
+    <p id="loginMsg" class="msg" role="alert"></p>
+  </section>
+
+  <section id="setupView" class="card narrow hidden">
+    <h1>Almost ready</h1>
+    <p>The staff PINs have not been set up yet, so the system is locked on purpose.</p>
+    <p class="muted">In Cloudflare: Workers &amp; Pages → this worker → Settings → Variables and Secrets. Add two secrets named <b>STATION_PIN</b> and <b>MANAGER_PIN</b>, then redeploy.</p>
+  </section>
+
+  <!-- Signed-in app -->
+  <div id="appView" class="hidden">
+    <nav id="tabs" role="tablist">
+      <button class="tab on" data-tab="scan" role="tab">Scan</button>
+      <button class="tab mgr" data-tab="groups" role="tab">Groups</button>
+      <button class="tab mgr" data-tab="dash" role="tab">Dashboard</button>
+    </nav>
+
+    <!-- SCAN -->
+    <section id="tab-scan" class="tabpane">
+      <div class="station card">
+        <label>Dining room
+          <select id="stRoom"></select>
+        </label>
+        <label>Meal
+          <select id="stMeal"></select>
+        </label>
+        <div class="station-note" id="stNote"></div>
+        <details class="opts">
+          <summary>Scanner options</summary>
+          <label class="chk"><input type="checkbox" id="optAuto"> Redeem right away (skip the confirm tap)</label>
+          <label class="chk"><input type="checkbox" id="optSound"> Sound &amp; vibration</label>
+          <label class="chk"><input type="checkbox" id="optHw"> Using a handheld scanner (keeps the typing box ready)</label>
+          <label>Camera sensitivity
+            <select id="optSens"><option value="fast">Fast (best for most phones)</option><option value="thorough">Thorough (small or damaged codes)</option></select>
+          </label>
+        </details>
+      </div>
+
+      <div id="result" class="result idle" aria-live="assertive">
+        <div class="r-icon">📷</div>
+        <div class="r-title">Ready to scan</div>
+        <div class="r-sub">Point the camera at a ticket</div>
+      </div>
+
+      <div class="cam card">
+        <div id="camBox" class="camBox hidden"><video id="video" playsinline muted></video><div class="reticle"></div></div>
+        <div class="row">
+          <button id="camBtn" class="btn primary big">Start camera</button>
+          <button id="torchBtn" class="btn hidden">Light</button>
+        </div>
+        <p id="camMsg" class="msg"></p>
+        <form id="hwForm" class="row hwrow" autocomplete="off">
+          <input id="hwInput" placeholder="Scan with handheld scanner, or type a ticket code" autocapitalize="characters" autocomplete="off" spellcheck="false">
+          <button class="btn" type="submit">Go</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Find a guest</h2>
+        <input id="searchInput" type="search" placeholder="Name, email, group or ticket code" autocomplete="off">
+        <div id="searchResults"></div>
+      </div>
+
+      <div class="card">
+        <h2>Recent scans</h2>
+        <div id="recent" class="muted">Nothing yet.</div>
+      </div>
+    </section>
+
+    <!-- GROUPS -->
+    <section id="tab-groups" class="tabpane hidden">
+      <div id="groupsList"></div>
+      <div id="groupForm" class="hidden"></div>
+      <div id="groupDetail" class="hidden"></div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="tab-dash" class="tabpane hidden">
+      <div class="card">
+        <div class="filters">
+          <label>Date <select id="fDate"></select></label>
+          <label>Meal <select id="fMeal"></select></label>
+          <label>Room <select id="fRoom"></select></label>
+          <label>Group <select id="fGroup"></select></label>
+        </div>
+        <div id="tiles" class="tiles"></div>
+        <div class="tablewrap"><table id="dashTable"></table></div>
+        <div class="row">
+          <button id="csvTable" class="btn">Download this table (CSV)</button>
+          <button id="csvLog" class="btn">Download full scan log (CSV)</button>
+          <button id="dashRefresh" class="btn">Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Latest activity</h2>
+        <div id="activity"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-body"><button id="modalClose" class="modal-x" aria-label="Close">×</button><div id="modalContent"></div></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<div id="printArea"></div>
+
+<script src="/vendor/jsqr.js"></script>
+<script src="/vendor/qrcode.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

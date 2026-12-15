@@ -4,12 +4,11 @@
   "compatibility_date": "2026-07-22",
   "assets": {
     "directory": "./public",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/g/*", "/t/*"]
   },
-  "kv_namespaces": [
-    {
-      "binding": "TICKETS_KV",
-      "id": "24775f2adda049849f1ee803430b7713"
-    }
-  ]
+  "durable_objects": {
+    "bindings": [{ "name": "STORE", "class_name": "TicketStore" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TicketStore"] }]
 }

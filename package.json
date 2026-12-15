@@ -1,0 +1,7 @@
+{
+  "name": "lj-meal-tickets",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "test": "node test/decide.test.mjs" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}
