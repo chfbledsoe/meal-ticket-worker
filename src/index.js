@@ -542,7 +542,7 @@ async function api(req, env, url) {
   // ---- auth ----
   const auth = await roleFor(req, env, stub, ip);
   if (path === '/api/me') {
-    if (!auth.configured) return J({ configured: false, role: null });
+   f (!auth.configured) return J({ configured: false, role: null, station: !!env.STATION_PIN, manager: !!env.MANAGER_PIN });
     return J({ configured: true, role: auth.role, blocked: !!auth.blocked });
   }
   if (!auth.configured) return J({ error: 'Staff PINs have not been set up yet. See the setup instructions.' }, 503);
